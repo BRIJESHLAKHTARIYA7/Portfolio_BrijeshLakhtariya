@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Resume of Brijesh Lakhtariya - Computer Engineering Student and Software Developer.">
+    <title>Brijesh Lakhtariya | Resume</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="logo.png" type="image/png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Dark Theme Colors (Default) */
+            --bg-body: #030303;
+            --bg-grid-color: rgba(255, 255, 255, 0.02);
+            --bg-card: rgba(15, 15, 15, 0.7);
+            --bg-toolbar: rgba(15, 15, 15, 0.8);
+            
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            
+            --text-primary: #ededed;
+            --text-secondary: #a1a1aa;
+            --text-dim: #71717a;
+            
+            --accent-1: #6366f1;
+            --accent-2: #a855f7;
+            --accent-gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            --text-gradient: linear-gradient(to right, #ffffff, #a1a1aa);
+
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.6);
+            --transition-speed: 0.3s;
+        }
+
+        body.light-mode {
+            /* Light Theme Colors */
+            --bg-body: #f8fafc;
+            --bg-grid-color: rgba(15, 23, 42, 0.03);
+            --bg-card: #ffffff;
+            --bg-toolbar: rgba(255, 255, 255, 0.85);
+            
+            --border-color: #e2e8f0;
+            --border-hover: #cbd5e1;
+            
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-dim: #64748b;
+            
+            --accent-1: #4f46e5;
+            --accent-2: #7c3aed;
+            --accent-gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            --text-gradient: linear-gradient(to right, #0f172a, #475569);
+
+            --shadow-lg: 0 15px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 7rem 2rem 4rem 2rem;
+            position: relative;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* Background grid effect matching portfolio */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background-image: 
+                linear-gradient(to right, var(--bg-grid-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--bg-grid-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Floating Navigation Bar for controls */
+        .toolbar {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 820px;
+            background: var(--bg-toolbar);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 100px;
+            padding: 0.6rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+            transition: border var(--transition-speed), background var(--transition-speed);
+        }
+
+        .toolbar:hover {
+            border-color: var(--border-hover);
+        }
+
+        .toolbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .toolbar-brand-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-1);
+            border-radius: 50%;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn-control {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            text-decoration: none;
+        }
+
+        .btn-control:hover {
+            background: var(--text-primary);
+            color: var(--bg-body);
+            border-color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Printable / Standard Document Format on Screen */
+        .resume-container {
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all var(--transition-speed);
+        }
+
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .header-left h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 0.4rem;
+        }
+
+        .name-gradient {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-left .title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: color var(--transition-speed);
+        }
+
+        .contact-item:hover {
+            color: var(--accent-1);
+        }
+
+        .contact-item i {
+            color: var(--accent-1);
+            width: 14px;
+            text-align: center;
+        }
+
+        /* Summary section */
+        .section-summary {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            text-align: justify;
+        }
+
+        /* Two-Column Grid Setup */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 2.5rem;
+        }
+
+        /* Section styling */
+        .resume-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .section-title i {
+            color: var(--accent-1);
+            font-size: 1.1rem;
+        }
+
+        /* Experience & Projects items */
+        .entry-item {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .entry-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.4rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .entry-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .entry-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .entry-sub {
+            font-size: 0.9rem;
+            color: var(--accent-1);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .entry-sub-link {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color var(--transition-speed);
+        }
+
+        .entry-sub-link:hover {
+            color: var(--accent-2);
+        }
+
+        .entry-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-align: justify;
+        }
+
+        /* Lists under entries */
+        .entry-bullets {
+            list-style: none;
+            margin-top: 0.5rem;
+            padding-left: 0.5rem;
+        }
+
+        .entry-bullets li {
+            position: relative;
+            padding-left: 1.2rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .entry-bullets li::before {
+            content: "•";
+            position: absolute;
+            left: 0.2rem;
+            color: var(--accent-1);
+            font-weight: bold;
+        }
+
+        /* Skills Lists */
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .skill-group {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 12px;
+            transition: all var(--transition-speed);
+        }
+
+        body.light-mode .skill-group {
+            background: rgba(15, 23, 42, 0.01);
+        }
+
+        .skill-group:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .skill-group-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-1);
+            margin-bottom: 0.6rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.7rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: background var(--transition-speed);
+        }
+
+        body.light-mode .skill-tag {
+            background: #ffffff;
+        }
+
+        .skill-tag:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--accent-1);
+        }
+
+        /* Education timeline details in sidebar */
+        .edu-item {
+            margin-bottom: 1.5rem;
+            border-left: 2px solid var(--border-color);
+            padding-left: 1rem;
+            position: relative;
+            transition: border-color var(--transition-speed);
+        }
+
+        .edu-item:hover {
+            border-color: var(--accent-1);
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .edu-inst {
+            font-size: 0.85rem;
+            color: var(--accent-1);
+            font-weight: 600;
+            margin: 0.2rem 0;
+        }
+
+        .edu-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .edu-gpa {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+            font-weight: 500;
+        }
+
+        /* Coursework styling */
+        .coursework-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Certifications Bullet */
+        .cert-list {
+            list-style: none;
+            padding-left: 0.2rem;
+        }
+        .cert-item {
+            position: relative;
+            padding-left: 1.2rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        .cert-item::before {
+            content: "•";
+            position: absolute;
+            left: 0.2rem;
+            color: var(--accent-1);
+            font-weight: bold;
+        }
+
+        /* Language Interests styling */
+        .extra-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .extra-section-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+        }
+
+        .extra-section-desc strong {
+            color: var(--text-primary);
+        }
+
+        /* Screen Responsive Rules */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 6rem 1rem 2rem 1rem;
+            }
+            .resume-container {
+                padding: 1.5rem;
+            }
+            .resume-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .resume-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .header-right {
+                align-items: flex-start;
+            }
+            .toolbar {
+                padding: 0.5rem 1rem;
+            }
+            .btn-control span {
+                display: none;
+            }
+            .btn-control {
+                padding: 0.5rem;
+            }
+        }
+
+        /* =========================================
+           PRINT OPTIMIZATION
+           ========================================= */
+        @media print {
+            /* Force light background and dark text */
+            html, body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 9.5pt !important; /* Perfect print scaling for 1 page */
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 210mm; /* A4 width */
+                height: 297mm; /* A4 height */
+            }
+
+            .bg-grid, .toolbar, #theme-toggle, .noise {
+                display: none !important; /* Hide UI wrappers */
+            }
+
+            .resume-container {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 10mm 15mm 10mm 15mm !important; /* Margins scaled to fit A4 */
+                background: #ffffff !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+            }
+
+            .resume-header {
+                border-bottom: 2px solid #000000 !important;
+                padding-bottom: 8pt !important;
+                margin-bottom: 10pt !important;
+            }
+
+            .name-gradient {
+                background: none !important;
+                -webkit-background-clip: initial !important;
+                -webkit-text-fill-color: #000000 !important;
+                color: #000000 !important;
+                font-weight: 800 !important;
+            }
+
+            .header-left .title {
+                color: #111111 !important;
+                font-weight: 700 !important;
+            }
+
+            .header-right {
+                color: #000000 !important;
+            }
+
+            .contact-item {
+                color: #000000 !important;
+            }
+            
+            .contact-item i {
+                color: #000000 !important;
+            }
+
+            .section-summary {
+                color: #111111 !important;
+                margin-bottom: 10pt !important;
+                font-size: 9pt !important;
+            }
+
+            .resume-grid {
+                gap: 18pt !important;
+            }
+
+            .section-title {
+                color: #000000 !important;
+                font-size: 10pt !important;
+                margin-bottom: 6pt !important;
+            }
+
+            .section-title::after {
+                background: #000000 !important;
+                height: 1.2px !important;
+            }
+
+            .section-title i {
+                color: #000000 !important;
+            }
+
+            .entry-item {
+                margin-bottom: 8pt !important;
+            }
+
+            .entry-title {
+                font-size: 9.5pt !important;
+                color: #000000 !important;
+            }
+
+            .entry-date {
+                color: #222222 !important;
+                font-size: 8pt !important;
+            }
+
+            .entry-sub {
+                color: #111111 !important;
+                font-size: 8.5pt !important;
+                margin-bottom: 1pt !important;
+            }
+
+            .entry-sub-link {
+                display: none !important; /* Hide URLs in print for clean look */
+            }
+
+            .entry-desc {
+                color: #111111 !important;
+                font-size: 8.5pt !important;
+            }
+
+            .entry-bullets li {
+                color: #111111 !important;
+                font-size: 8.5pt !important;
+                margin-bottom: 1pt !important;
+            }
+
+            .entry-bullets li::before {
+                color: #000000 !important;
+            }
+
+            .edu-item {
+                margin-bottom: 6pt !important;
+                border-left: 1.5px solid #000000 !important;
+                padding-left: 6pt !important;
+            }
+
+            .edu-title {
+                font-size: 9pt !important;
+                color: #000000 !important;
+            }
+
+            .edu-inst {
+                color: #111111 !important;
+                font-size: 8pt !important;
+                font-weight: 700 !important;
+            }
+
+            .edu-meta {
+                color: #333333 !important;
+                font-size: 7.5pt !important;
+            }
+
+            .edu-gpa {
+                color: #222222 !important;
+                font-size: 7.5pt !important;
+            }
+
+            .skill-group {
+                background: none !important;
+                border: 1px solid #111111 !important;
+                padding: 4pt 6pt !important;
+                border-radius: 5px !important;
+                margin-bottom: 4pt !important;
+                page-break-inside: avoid;
+            }
+
+            .skill-group-title {
+                color: #000000 !important;
+                font-size: 7.5pt !important;
+                margin-bottom: 2pt !important;
+            }
+
+            .skill-tag {
+                background: #ffffff !important;
+                border: 1px solid #666666 !important;
+                color: #000000 !important;
+                font-size: 7pt !important;
+                padding: 1pt 3pt !important;
+                border-radius: 3px !important;
+            }
+
+            .coursework-text {
+                font-size: 8.5pt !important;
+                color: #111111 !important;
+            }
+
+            .cert-item {
+                font-size: 8.5pt !important;
+                color: #111111 !important;
+                margin-bottom: 3pt !important;
+            }
+
+            .cert-item::before {
+                color: #000000 !important;
+            }
+
+            .extra-list {
+                font-size: 8pt !important;
+                color: #111111 !important;
+                gap: 3pt !important;
+            }
+
+            .extra-section-desc {
+                font-size: 8pt !important;
+                color: #111111 !important;
+                margin-bottom: 4pt !important;
+            }
+
+            .extra-item span.label-val {
+                color: #222222 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Grid pattern -->
+    <div class="bg-grid"></div>
+
+    <!-- Sticky Toolbar -->
+    <div class="toolbar">
+        <a href="index.html" class="toolbar-brand">
+            <div class="toolbar-brand-dot"></div>
+            <span>Brijesh L.</span>
+        </a>
+        <div class="toolbar-actions">
+            <a href="index.html" class="btn-control">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Home</span>
+            </a>
+            <button class="btn-control" id="theme-toggle" title="Toggle Theme">
+                <i class="fa-solid fa-sun"></i>
+                <span>Theme</span>
+            </button>
+            <button class="btn-control btn-primary" id="print-btn">
+                <i class="fa-solid fa-download"></i>
+                <span>Download PDF</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Resume Sheet -->
+    <div class="resume-container">
+        
+        <!-- Document Header -->
+        <header class="resume-header">
+            <div class="header-left">
+                <h1><span class="name-gradient">Brijesh</span> Lakhtariya</h1>
+                <div class="title">AI Full-Stack Developer | Data Science | AI/ML Engineer | Data Analytics</div>
+            </div>
+            <div class="header-right">
+                <span class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Ahmedabad, Gujarat</span>
+                </span>
+                <a href="tel:+919426974378" class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+91-9426974378</span>
+                </a>
+                <a href="mailto:brij.prajapati.789@gmail.com" class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>brij.prajapati.789@gmail.com</span>
+                </a>
+                <a href="https://www.linkedin.com/in/brijesh-prajapati-014b4525b/" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/BRIJESHLAKHTARIYA7" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+                <a href="index.html" class="contact-item">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Portfolio</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section class="section-summary">
+            Motivated and detail-oriented Computer Engineering undergraduate with hands-on experience in Python, Java, web development, and AI-powered Android app development. Aspiring Data Scientist and AI/ML Engineer passionate about building intelligent, user-centric solutions. Eager to apply machine learning and data science skills in a challenging entry-level role.
+        </section>
+
+        <!-- Grid Layout -->
+        <div class="resume-grid">
+            
+            <!-- Left Column: Projects & Certifications -->
+            <div class="grid-left">
+                
+                <!-- Projects Section -->
+                <section class="resume-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-laptop-code"></i> Projects
+                    </h2>
+
+                    <!-- Project 1 -->
+                    <div class="entry-item">
+                        <div class="entry-header">
+                            <h3 class="entry-title">BFit AI</h3>
+                        </div>
+                        <div class="entry-sub">
+                            <span>Android App Development, AI/ML Models</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>Developed an AI-powered Android fitness application offering personalized workout recommendations, daily habit tracking, and consistency monitoring to help users build and maintain healthy fitness routines.</li>
+                            <li>Implemented AI-based personalized fitness recommendations and goal-based guidance, leveraging AI models to tailor workout plans to individual user needs.</li>
+                            <li>Built daily habit tracking and consistency &amp; progress monitoring features to keep users motivated and accountable toward their fitness goals.</li>
+                            <li>Designed a user-focused fitness dashboard providing a clear, intuitive view of workouts, habits, and progress.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="entry-item">
+                        <div class="entry-header">
+                            <h3 class="entry-title">WEARLY</h3>
+                            <span class="entry-date">2024</span>
+                        </div>
+                        <div class="entry-sub">
+                            <span>HTML5, CSS3, JavaScript, PHP</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>Built a modern digital fashion platform emphasizing seamless user interaction, state persistence, and minimal friction across sessions.</li>
+                            <li>Implemented clean, component-based UI/UX design patterns using pure web technologies for a smooth, app-like browsing experience.</li>
+                            <li>Optimized page load performance and responsive layouts for a consistent experience across desktop and mobile.</li>
+                            <li>Applied user-centered design principles to reduce navigation complexity and improve product discoverability.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Certifications Section -->
+                <section class="resume-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-award"></i> Certifications
+                    </h2>
+                    <ul class="cert-list">
+                        <li class="cert-item">
+                            Microsoft Student Ambassador Challenge — Completion Certificate, Microsoft
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Right Column: Skills, Education, Coursework, Interests -->
+            <div class="grid-right">
+                
+                <!-- Skills Section -->
+                <section class="resume-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-bolt"></i> Technical Skills
+                    </h2>
+                    <div class="skills-container">
+                        <div class="skill-group">
+                            <div class="skill-group-title">Programming Languages</div>
+                            <div class="skill-list">
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">Java</span>
+                                <span class="skill-tag">SQL</span>
+                                <span class="skill-tag">MySQL</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-title">Web Development</div>
+                            <div class="skill-list">
+                                <span class="skill-tag">HTML5</span>
+                                <span class="skill-tag">CSS3</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">REST APIs</span>
+                                <span class="skill-tag">UI/UX Design Principles</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-title">Data Tools</div>
+                            <div class="skill-list">
+                                <span class="skill-tag">NumPy</span>
+                                <span class="skill-tag">Pandas</span>
+                                <span class="skill-tag">Jupyter Notebook</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-title">Mobile Development</div>
+                            <div class="skill-list">
+                                <span class="skill-tag">Android App Development</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-title">Tools &amp; Platforms</div>
+                            <div class="skill-list">
+                                <span class="skill-tag">Git</span>
+                                <span class="skill-tag">GitHub</span>
+                                <span class="skill-tag">Docker</span>
+                                <span class="skill-tag">VS Code</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-title">Core Concepts</div>
+                            <div class="skill-list">
+                                <span class="skill-tag">Data Structures &amp; Algorithms</span>
+                                <span class="skill-tag">Object-Oriented Programming</span>
+                                <span class="skill-tag">Database Management Systems</span>
+                                <span class="skill-tag">Software Development Life Cycle (SDLC)</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Education Section -->
+                <section class="resume-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-graduation-cap"></i> Education
+                    </h2>
+                    <div class="edu-item">
+                        <div class="edu-title">New LJ Institute of Engineering and Technology</div>
+                        <div class="edu-inst">Bachelor of Engineering – Computer Engineering</div>
+                        <div class="edu-meta">
+                            <span>Ahmedabad</span>
+                            <span>2024 – 2027</span>
+                        </div>
+                        <div class="edu-gpa">Pursuing</div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="edu-title">Diploma in Computer Engineering</div>
+                        <div class="edu-inst">Diploma – Computer Engineering</div>
+                        <div class="edu-meta">
+                            <span>Gujarat</span>
+                            <span>2021 – 2024</span>
+                        </div>
+                        <div class="edu-gpa">CGPA: 7.88</div>
+                    </div>
+                </section>
+
+                <!-- Relevant Coursework -->
+                <section class="resume-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-book"></i> Relevant Coursework
+                    </h2>
+                    <p class="coursework-text">
+                        Data Structures &amp; Algorithms • Object-Oriented Programming • Database Management Systems • Operating Systems • Computer Networks • Artificial Intelligence • Machine Learning Fundamentals • UI/UX Design
+                    </p>
+                </section>
+
+                <!-- Interests & Attributes -->
+                <section class="resume-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-user-gear"></i> Interests &amp; Attributes
+                    </h2>
+                    <div class="extra-section-desc">
+                        <strong>Interests:</strong> Artificial Intelligence, Data Science, AI/ML Engineering, Full-Stack Web Development, Android Development, Open-Source Contribution
+                    </div>
+                    <div class="extra-section-desc">
+                        <strong>Attributes:</strong> Fast Learner, Problem Solver, Self-Motivated, Team Collaborator, Detail-Oriented
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script for Controls -->
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        // Check for saved theme preference, otherwise default to dark mode
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            themeIcon.className = 'fa-solid fa-moon';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            
+            if (document.body.classList.contains('light-mode')) {
+                themeIcon.className = 'fa-solid fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeIcon.className = 'fa-solid fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Print/Download Functionality
+        document.getElementById('print-btn').addEventListener('click', () => {
+            window.print();
+        });
+    </script>
+</body>
+
+</html>
